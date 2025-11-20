@@ -1,0 +1,235 @@
+.home-container {
+  background: #050b18;
+  color: #fff;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* ===== Banner destaque ===== */
+.destaque-banner {
+  position: relative;
+  height: 350px;
+  background-size: cover;
+  background-position: center;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.destaque-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(0,0,0,0.9), transparent);
+}
+
+.destaque-content {
+  position: relative;
+  z-index: 1;
+  padding: 50px 60px;
+  max-width: 700px;
+}
+
+.destaque-label {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.destaque-titulo {
+  font-size: 2.4rem;
+  margin: 10px 0 14px;
+  font-weight: bold;
+}
+
+.destaque-sinopse {
+  font-size: 1rem;
+  opacity: 0.9;
+  margin-bottom: 18px;
+  line-height: 1.4;
+}
+
+.destaque-buttons .btn {
+  margin-right: 10px;
+}
+
+/* ===== Botões ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.25s ease, background 0.2s ease;
+}
+
+.btn-primary {
+  background: #00a8ff;
+  color: #000;
+  font-weight: 600;
+}
+
+.btn-secondary {
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+/* ===== Topo ===== */
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+}
+
+.btn-add {
+  background: #1f2937;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background 0.2s ease;
+}
+
+.btn-add:hover {
+  background: #374151;
+}
+
+/* ===== Seções ===== */
+.secao {
+  padding: 14px 40px 32px;
+}
+
+.secao-titulo {
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.secao-subtitulo {
+  font-size: 1rem;
+  margin: 12px 0 6px;
+  opacity: 0.85;
+}
+
+/* ===== Cards de filmes ===== */
+.filmes-row {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-behavior: smooth;
+}
+
+.filme-card {
+  flex: 0 0 180px;
+  text-decoration: none;
+  color: #fff;
+}
+
+.filme-thumb {
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  height: 260px;
+  background: #111;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.filme-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Efeito hover */
+.filme-card:hover .filme-thumb {
+  transform: scale(1.07);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+}
+
+/* Título de filme */
+.filme-card-title {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: center;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.filme-card:hover .filme-card-title {
+  opacity: 1;
+}
+
+/* ===== Mensagem quando não há recomendações ===== */
+.secao.sem-recs .secao-texto {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-top: 4px;
+}
+
+/* ===== Área de todos os filmes com setas ===== */
+.todos-filmes-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Linha de filmes com rolagem lateral escondendo a barra */
+.todos-filmes-wrapper .filmes-row {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;     /* Firefox */
+  -ms-overflow-style: none;  /* IE e Edge */
+  scroll-behavior: smooth;
+  padding: 10px 40px; /* espaço interno */
+}
+
+/* Oculta barra de rolagem no Chrome, Edge, Safari */
+.todos-filmes-wrapper .filmes-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===== Setas laterais ===== */
+.seta-esquerda-todos,
+.seta-direita-todos {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  width: 32px;
+  height: 64px;
+  cursor: pointer;
+  font-size: 20px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+  z-index: 2;
+}
+
+.seta-esquerda-todos {
+  left: 0;
+}
+
+.seta-direita-todos {
+  right: 0;
+}
+
+.seta-esquerda-todos:hover,
+.seta-direita-todos:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-50%) scale(1.05);
+}
