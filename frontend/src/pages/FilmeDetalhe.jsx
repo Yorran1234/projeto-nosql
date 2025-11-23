@@ -21,7 +21,26 @@ export default function FilmeDetalhe() {
       try {
         const resp = await fetch(`${API_URL}/relacionados/${id}`);
         if (resp.ok) {
-          setRelacionados(await resp.json());
+          const relacionadosNeo4j = await resp.json();
+
+          // Buscar os dados completos (inclusive capaUrl) no Firestore
+          const filmesCompletos = await Promise.all(
+            relacionadosNeo4j.map(async (f) => {
+              try {
+                const ref = doc(db, "filmes", f.id);
+                const snap = await getDoc(ref);
+                if (snap.exists()) {
+                  return { id: snap.id, ...snap.data() };
+                }
+                return null;
+              } catch {
+                return null;
+              }
+            })
+          );
+          
+          setRelacionados(filmesCompletos.filter(Boolean));
+          
         }
       } catch (err) {
         console.error("Erro ao buscar relacionados", err);
@@ -32,75 +51,96 @@ export default function FilmeDetalhe() {
 
   if (!filme) return <p>Carregando...</p>;
 
-  // 🟢 Função para transformar link em modo tela cheia sem interface
-  function getFullscreenVideoUrl(url) {
-    try {
-      const u = new URL(url);
-      let videoId = "";
-
-      if (u.hostname.includes("youtu.be")) {
-        videoId = u.pathname.slice(1);
-      } else {
-        videoId = u.searchParams.get("v");
-      }
-
-      return `https://www.youtube.com/embed/${videoId}?autoplay=1&controls=0&modestbranding=1&fs=1&rel=0`;
-    } catch {
-      return url;
-    }
-  }
-
   // ❤️ Curtir
   async function curtir() {
     await fetch(`${API_URL}/curtir`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ userId: usuario, filmeId: filme.id })
+      body: JSON.stringify({ userId: usuario, filmeId: filme.id }),
     });
     alert("Filme curtido! ❤️");
   }
 
-  // 🎬 Assistir -> registra no Neo4j + abre em tela cheia
+  // 🎬 Assistir -> registra no Neo4j + abre em tela interna
   async function assistir() {
     await fetch(`${API_URL}/assistir`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ userId: usuario, filmeId: filme.id })
+      body: JSON.stringify({ userId: usuario, filmeId: filme.id }),
     });
-  
-    // Agora navega para a página interna de assistir
+
     window.location.href = `/assistir/${filme.id}`;
   }
-  
 
   return (
-    <div className="detalhe-container">
-      <Link to="/home" className="voltar">⬅ Voltar</Link>
+    <div
+      className="detalhe-container"
+      style={{ backgroundImage: `url(${filme.capaUrl})` }}
+    >
+      <div className="detalhe-overlay">
+        <Link to="/home" className="voltar">
+          ⬅ Voltar
+        </Link>
 
-      <div className="detalhe-topo">
-        <img src={filme.capaUrl} alt={filme.titulo} className="capa" />
+        <div className="detalhe-hero">
+          {/* Se quiser manter o pôster, deixei aqui menor, tipo Netflix */}
+          <div className="capa-wrapper">
+            <img src={filme.capaUrl} alt={filme.titulo} className="capa" />
+          </div>
 
-        <div className="info">
-          <h1>{filme.titulo} ({filme.ano})</h1>
-          <p><strong>🎭 Gênero:</strong> {filme.genero}</p>
-          <p className="sinopse">{filme.sinopse}</p>
+          <div className="info">
+            <h1 className="titulo">
+              {filme.titulo}
+            </h1>
 
-          <div className="acoes">
-            <button onClick={curtir}>❤️ Curtir</button>
-            <button onClick={assistir}>▶ Assistir</button>
+            <div className="meta-row">
+              {filme.ano && <span className="meta-pill">{filme.ano}</span>}
+              {filme.genero && (
+                <span className="meta-pill">{filme.genero}</span>
+              )}
+            </div>
+
+            <p className="sinopse">{filme.sinopse}</p>
+
+            {filme.elenco && (
+              <p className="meta-text">
+                <span className="meta-label">Elenco:</span> {filme.elenco}
+              </p>
+            )}
+
+            <div className="acoes">
+              {/* só 2 botões, mesma lógica */}
+              <button onClick={assistir} className="btn-assistir">
+                ▶ Assistir
+              </button>
+              <button onClick={curtir} className="btn-curtir">
+                ❤️ Curtir
+              </button>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* 🔗 Filmes relacionados */}
-      <h3>🔗 Filmes relacionados</h3>
-      <div className="relacionados-row">
-        {relacionados.map((r) => (
-          <div key={r.id} className="relacionado-card">
-            <img src={r.capaUrl || "https://via.placeholder.com/200"} alt={r.titulo} />
-            <p>{r.titulo}</p>
-          </div>
-        ))}
+        {/* Filmes relacionados (carrossel horizontal) */}
+        {relacionados.length > 0 && (
+          <section className="relacionados-section">
+            <h3 className="categoria-titulo">Filmes relacionados</h3>
+            <div className="relacionados-row">
+              {relacionados.map((r) => (
+                <Link
+                  key={r.id}
+                  to={`/filme/${r.id}`}
+                  className="relacionado-card"
+                >
+                  <img
+                    src={r.capaUrl || "https://via.placeholder.com/200"}
+                    alt={r.titulo}
+                  />
+                  <p className="relacionado-titulo">{r.titulo}</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );

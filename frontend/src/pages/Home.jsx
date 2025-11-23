@@ -1,4 +1,3 @@
-// src/pages/Home.jsx
 import { useEffect, useMemo, useState, useRef } from "react";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../services/firebase";
@@ -10,6 +9,7 @@ export default function Home() {
   const [filmes, setFilmes] = useState([]);
   const [recsGenero, setRecsGenero] = useState([]); // [{ genero, filmes: [{id,titulo}] }]
   const [recsAtor, setRecsAtor] = useState([]);     // [{ ator, filmes: [{id,titulo}] }]
+  const [atorSelecionado, setAtorSelecionado] = useState(""); // apenas p/ filtrar visualmente
 
   const nome = localStorage.getItem("usuarioNome") || "Visitante";
   const userId = localStorage.getItem("usuarioId") || "visitante";
@@ -79,8 +79,31 @@ export default function Home() {
     );
   }
 
+  // ator ativo para filtrar visualmente (sem mudar dados originais)
+  const atorAtivo =
+    recsAtor.find((g) => g.ator === atorSelecionado) ||
+    (recsAtor.length > 0 ? recsAtor[0] : null);
+
   return (
     <div className="home-container">
+      {/* NAVBAR ESTILO NETFLIX */}
+      <header className="navbar">
+        <div className="navbar-left">
+          <div className="logo">TRAILERFLIX</div>
+          <nav className="navbar-menu">
+            <span className="navbar-link ativo">Início</span>
+            <span className="navbar-link">Filmes</span>
+            <span className="navbar-link">Minha lista</span>
+          </nav>
+        </div>
+        <div className="navbar-right">
+          <span className="navbar-user-name">{nome}</span>
+          <Link to="/cadastrar" className="btn-navbar">
+            Cadastrar Filme
+          </Link>
+        </div>
+      </header>
+
       {/* BANNER DESTAQUE */}
       {destaque && (
         <div
@@ -92,34 +115,31 @@ export default function Home() {
             <h2 className="destaque-label">Filme em destaque</h2>
             <h1 className="destaque-titulo">{destaque.titulo}</h1>
             <p className="destaque-sinopse">
-              {destaque.sinopse?.substring(0, 160)}...
+              {destaque.sinopse?.substring(0, 260)}...
             </p>
             <div className="destaque-buttons">
               <Link to={`/filme/${destaque.id}`} className="btn btn-primary">
                 ▶ Assistir
               </Link>
               <Link to={`/filme/${destaque.id}`} className="btn btn-secondary">
-                ℹ Detalhes
+                ℹ Mais informações
               </Link>
             </div>
           </div>
         </div>
       )}
 
-      {/* TOPO */}
-      <header className="topo">
-        <div>
-          <h2 className="ola">Olá, {nome}</h2>
-          <p className="subola">Escolha um filme para começar a maratonar.</p>
-        </div>
-        <Link to="/cadastrar" className="btn-add">
-          ➕ Adicionar filme
-        </Link>
-      </header>
+      {/* SAUDAÇÃO ABAIXO DO BANNER */}
+      <section className="saudacao">
+        <h2 className="ola">Bem-vindo, {nome}</h2>
+        <p className="subola">
+          Escolha um filme para começar a maratonar hoje.
+        </p>
+      </section>
 
-      {/* 🔼 TODOS OS FILMES – AGORA EM CIMA */}
+      {/* 🔼 TODOS OS FILMES – EM ESTILO DE FILEIRA */}
       <section className="secao">
-        <h3 className="secao-titulo">Todos os filmes</h3>
+        <h3 className="secao-titulo">Em alta</h3>
         <div className="todos-filmes-wrapper">
           <div className="filmes-row" ref={todosRowRef}>
             {filmes.map((f) => (
@@ -160,16 +180,34 @@ export default function Home() {
         </section>
       )}
 
-      {/* RECOMENDAÇÕES POR ATOR */}
+      {/* RECOMENDAÇÕES POR ATOR COM SELECT */}
       {recsAtor.length > 0 && (
         <section className="secao">
-          <h3 className="secao-titulo">Porque você gosta desses atores</h3>
-          {recsAtor.map((grupo) => (
-            <div key={grupo.ator} className="secao-bloco">
-              <h4 className="secao-subtitulo">Mais filmes com {grupo.ator}</h4>
-              {renderRowFromRecs(grupo.filmes)}
+          <div className="secao-header">
+            <h3 className="secao-titulo">Porque você gosta desses atores</h3>
+            <div className="ator-select-wrapper">
+              <span>Escolha o ator:</span>
+              <select
+                value={atorAtivo ? atorAtivo.ator : ""}
+                onChange={(e) => setAtorSelecionado(e.target.value)}
+              >
+                {recsAtor.map((grupo) => (
+                  <option key={grupo.ator} value={grupo.ator}>
+                    {grupo.ator}
+                  </option>
+                ))}
+              </select>
             </div>
-          ))}
+          </div>
+
+          {atorAtivo && (
+            <div key={atorAtivo.ator} className="secao-bloco">
+              <h4 className="secao-subtitulo">
+                Mais filmes com {atorAtivo.ator}
+              </h4>
+              {renderRowFromRecs(atorAtivo.filmes)}
+            </div>
+          )}
         </section>
       )}
 

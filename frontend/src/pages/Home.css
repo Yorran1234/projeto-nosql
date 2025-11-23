@@ -1,78 +1,172 @@
+/* ===== FUNDO GERAL ===== */
 .home-container {
-  background: #050b18;
+  /* Fundo em camadas com gradiente mais dinâmico */
+  background:
+    radial-gradient(circle at top left, #1f2937 0, transparent 45%),
+    radial-gradient(circle at top right, #0f172a 0, transparent 50%),
+    radial-gradient(circle at bottom, #111827 0, transparent 55%),
+    linear-gradient(135deg, #020617 0%, #020617 30%, #111827 70%, #000 100%);
   color: #fff;
   min-height: 100vh;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
+  position: relative;
+  overflow-x: hidden;
 }
 
-/* ===== Banner destaque ===== */
+/* ===== NAVBAR ESTILO NETFLIX ===== */
+.navbar {
+  position: absolute;            /* sobre o banner */
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 18px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 5;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.9),
+    rgba(0, 0, 0, 0.4),
+    transparent
+  );
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #e50914;
+}
+
+.navbar-menu {
+  display: flex;
+  gap: 18px;
+  font-size: 0.95rem;
+}
+
+.navbar-link {
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.navbar-link.ativo,
+.navbar-link:hover {
+  opacity: 1;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.navbar-user-name {
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+/* botão vermelho à direita */
+.btn-navbar {
+  background: #e50914;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.btn-navbar:hover {
+  background: #f40612;
+  transform: scale(1.03);
+}
+
+/* ===== BANNER DESTAQUE ===== */
 .destaque-banner {
   position: relative;
-  height: 350px;
+  height: 520px;
   background-size: cover;
-  background-position: center;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  background-position: center top;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .destaque-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to right, rgba(0,0,0,0.9), transparent);
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.85) 15%,
+    rgba(0, 0, 0, 0.5) 50%,
+    rgba(0, 0, 0, 0) 80%
+  );
 }
 
 .destaque-content {
-  position: relative;
-  z-index: 1;
-  padding: 50px 60px;
-  max-width: 700px;
+  position: absolute;
+  left: 60px;
+  bottom: 140px;
+  max-width: 40%;
+  z-index: 2;
 }
 
 .destaque-label {
   font-size: 0.9rem;
-  opacity: 0.8;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
+  opacity: 0.8;
 }
 
 .destaque-titulo {
-  font-size: 2.4rem;
-  margin: 10px 0 14px;
-  font-weight: bold;
+  font-size: 3.2rem;
+  font-weight: 800;
+  margin: 12px 0 16px;
 }
 
 .destaque-sinopse {
   font-size: 1rem;
   opacity: 0.9;
-  margin-bottom: 18px;
-  line-height: 1.4;
+  line-height: 1.5;
+  max-width: 600px;
+  margin-bottom: 22px;
 }
 
 .destaque-buttons .btn {
   margin-right: 10px;
 }
 
-/* ===== Botões ===== */
+/* ===== BOTÕES GENÉRICOS (Assistir / Mais info) ===== */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 999px;
-  padding: 8px 18px;
-  font-size: 0.9rem;
+  padding: 8px 20px;
+  border-radius: 4px;
   border: none;
   cursor: pointer;
   text-decoration: none;
-  transition: transform 0.25s ease, background 0.2s ease;
+  font-size: 0.95rem;
+  transition: background 0.2s, transform 0.2s;
 }
 
 .btn-primary {
-  background: #00a8ff;
+  background: #fff;
   color: #000;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .btn-secondary {
-  background: rgba(255,255,255,0.15);
+  background: rgba(109, 109, 110, 0.7);
   color: #fff;
 }
 
@@ -80,54 +174,105 @@
   transform: scale(1.05);
 }
 
-/* ===== Topo ===== */
-.topo {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 18px 40px;
+/* ===== SAUDAÇÃO ABAIXO DO BANNER ===== */
+.saudacao {
+  padding: 24px 60px 8px;
 }
 
-.btn-add {
-  background: #1f2937;
-  color: #fff;
-  padding: 8px 16px;
-  border-radius: 999px;
-  text-decoration: none;
-  font-size: 0.9rem;
-  transition: background 0.2s ease;
+.ola {
+  font-size: 1.5rem;
+  margin-bottom: 4px;
 }
 
-.btn-add:hover {
-  background: #374151;
+.subola {
+  font-size: 0.95rem;
+  opacity: 0.8;
 }
 
-/* ===== Seções ===== */
+/* ===== SEÇÕES (Em alta, Baseado em você, etc.) ===== */
 .secao {
-  padding: 14px 40px 32px;
+  padding: 12px 60px 26px;
+  position: relative;
+  z-index: 1;
+}
+
+/* faixa de luz por trás das fileiras, dando efeito mais dinâmico */
+.secao::before {
+  content: "";
+  position: absolute;
+  inset: 0 40px;
+  border-radius: 24px;
+  background: radial-gradient(
+      circle at top left,
+      rgba(59, 130, 246, 0.22),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(236, 72, 153, 0.2),
+      transparent 55%
+    );
+  opacity: 0.7;
+  filter: blur(40px);
+  z-index: -1;
 }
 
 .secao-titulo {
-  font-size: 1.3rem;
-  margin-bottom: 8px;
+  font-size: 1.2rem;
+  margin-bottom: 12px;
   font-weight: 600;
+}
+
+.secao-bloco {
+  margin-bottom: 10px;
 }
 
 .secao-subtitulo {
   font-size: 1rem;
-  margin: 12px 0 6px;
+  margin: 10px 0 6px;
   opacity: 0.85;
 }
 
-/* ===== Cards de filmes ===== */
+.secao-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* seletor de ator */
+.ator-select-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.ator-select-wrapper select {
+  background: #181818;
+  color: #fff;
+  border-radius: 4px;
+  border: 1px solid #333;
+  padding: 4px 10px;
+  font-size: 0.9rem;
+}
+
+/* ===== FILEIRAS DE FILMES ===== */
 .filmes-row {
   display: flex;
-  gap: 14px;
+  gap: 12px;
   overflow-x: auto;
   padding-bottom: 10px;
+  scrollbar-width: none;        /* Firefox */
+  -ms-overflow-style: none;     /* IE e Edge */
   scroll-behavior: smooth;
 }
 
+.filmes-row::-webkit-scrollbar {
+  display: none;                /* Chrome / Safari / Edge */
+}
+
+/* card padrão Netflix (pôster vertical) */
 .filme-card {
   flex: 0 0 180px;
   text-decoration: none;
@@ -135,10 +280,9 @@
 }
 
 .filme-thumb {
-  border-radius: 8px;
-  overflow: hidden;
-  position: relative;
   height: 260px;
+  border-radius: 4px;
+  overflow: hidden;
   background: #111;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -150,74 +294,48 @@
   display: block;
 }
 
-/* Efeito hover */
 .filme-card:hover .filme-thumb {
-  transform: scale(1.07);
-  box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+  transform: scale(1.08);
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.9);
 }
 
-/* Título de filme */
 .filme-card-title {
-  margin-top: 8px;
-  font-size: 0.95rem;
+  margin-top: 6px;
+  font-size: 0.9rem;
   font-weight: 500;
-  text-align: center;
+  text-align: left;
   opacity: 0.85;
-  transition: opacity 0.2s ease;
 }
 
 .filme-card:hover .filme-card-title {
   opacity: 1;
 }
 
-/* ===== Mensagem quando não há recomendações ===== */
-.secao.sem-recs .secao-texto {
-  font-size: 0.9rem;
-  opacity: 0.8;
-  margin-top: 4px;
-}
-
-/* ===== Área de todos os filmes com setas ===== */
+/* ===== "Em alta" com seta lateral ===== */
 .todos-filmes-wrapper {
   position: relative;
   display: flex;
   align-items: center;
 }
 
-/* Linha de filmes com rolagem lateral escondendo a barra */
-.todos-filmes-wrapper .filmes-row {
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: none;     /* Firefox */
-  -ms-overflow-style: none;  /* IE e Edge */
-  scroll-behavior: smooth;
-  padding: 10px 40px; /* espaço interno */
-}
-
-/* Oculta barra de rolagem no Chrome, Edge, Safari */
-.todos-filmes-wrapper .filmes-row::-webkit-scrollbar {
-  display: none;
-}
-
-/* ===== Setas laterais ===== */
-.seta-esquerda-todos,
-.seta-direita-todos {
+.seta-direita-todos,
+.seta-esquerda-todos {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
+  width: 36px;
+  height: 72px;
   border: none;
-  background: rgba(0, 0, 0, 0.6);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.7);
   color: #fff;
-  width: 32px;
-  height: 64px;
+  font-size: 22px;
   cursor: pointer;
-  font-size: 20px;
-  border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.2s ease, transform 0.2s ease;
-  z-index: 2;
+  z-index: 4;
+  transition: background 0.2s, transform 0.2s;
 }
 
 .seta-esquerda-todos {
@@ -232,4 +350,44 @@
 .seta-direita-todos:hover {
   background: rgba(255, 255, 255, 0.25);
   transform: translateY(-50%) scale(1.05);
+}
+
+/* ===== MENSAGEM QUANDO NÃO HÁ RECOMENDAÇÃO ===== */
+.secao.sem-recs .secao-texto {
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+/* ===== RESPONSIVO SIMPLES ===== */
+@media (max-width: 900px) {
+  .navbar {
+    padding: 14px 20px;
+  }
+
+  .destaque-content {
+    left: 20px;
+    bottom: 80px;
+    max-width: 60%;
+  }
+
+  .destaque-titulo {
+    font-size: 2.2rem;
+  }
+
+  .secao {
+    padding: 12px 20px 26px;
+  }
+
+  .filme-card {
+    flex: 0 0 140px;
+  }
+
+  .filme-thumb {
+    height: 210px;
+  }
+
+  .secao::before {
+    inset: 0 10px;
+    border-radius: 18px;
+  }
 }
